@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown Ramadan 1448 H</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: meriah tapi rapi, untuk ditayangkan di rapat panitia
+   IDEA: papan hitung mundur di panggung Grand Opening
+   PICTURE: empat kartu angka besar yang berdetak tiap detik
+   COLOUR and TYPE: ungu RDK #640087, emas #FACD2B, krem #FDFFE0; Berkshire Swash + Poppins
+   LAYOUT: satu layar penuh, judul di atas, empat kartu di tengah, tanggal di bawah */
+:root{color-scheme:light dark;--bg:#3a0050;--deep:#2e003e;--pu:#640087;--gold:#FACD2B;--cream:#FDFFE0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--cream);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(120% 90% at 50% 0%,#7a12a3 0%,var(--pu) 38%,var(--deep) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,44px);padding:clamp(20px,5vh,56px) 4vw;text-align:center}
+.pill{border:2px solid var(--gold);border-radius:999px;padding:6px 22px;font-weight:700;color:var(--gold);font-size:clamp(13px,1.6vw,18px)}
+h1{font-family:'Berkshire Swash',cursive;font-weight:400;color:var(--gold);margin:0;line-height:1.1;font-size:clamp(32px,6vw,84px);text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px);width:min(1200px,100%)}
+.card{background:linear-gradient(180deg,#7d10a8,var(--pu));border:3px solid var(--gold);border-radius:clamp(14px,2vw,28px);
+  padding:clamp(14px,3vh,34px) 6px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.num{display:block;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;font-size:clamp(40px,10vw,150px);color:var(--cream)}
+.lab{display:block;margin-top:8px;color:var(--gold);font-weight:700;font-size:clamp(13px,1.8vw,26px)}
+.tick{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.6}to{transform:none;opacity:1}}
+.when{font-size:clamp(15px,2vw,26px);font-weight:500;margin:0}
+.done{display:none;font-family:'Berkshire Swash',cursive;color:var(--gold);font-size:clamp(36px,7vw,96px)}
+.over .grid{display:none}.over .done{display:block}
+@media(prefers-reduced-motion:reduce){.tick{animation:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<span class="pill">Ramadhan di Kampus UGM 1448 H</span>
+<h1>Menuju Hari Pertama Puasa</h1>
+<div class="grid" role="timer" aria-live="off">
+  <div class="card"><span class="num" id="d">--</span><span class="lab">Hari</span></div>
+  <div class="card"><span class="num" id="h">--</span><span class="lab">Jam</span></div>
+  <div class="card"><span class="num" id="m">--</span><span class="lab">Menit</span></div>
+  <div class="card"><span class="num" id="s">--</span><span class="lab">Detik</span></div>
+</div>
+<p class="done">Marhaban ya Ramadhan!</p>
+<p class="when">1 Ramadan 1448 H · Senin, 8 Februari 2027 (perkiraan)</p>
+<script>
+{
+  const target = Date.parse('2027-02-08T00:00:00+07:00');
+  const el = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  const pad = n => String(n).padStart(2,'0');
+  let last = {};
+  const render = () => {
+    let t = Math.max(0, Math.floor((target - Date.now())/1000));
+    if (t === 0) document.body.classList.add('over');
+    const v = {d:String(Math.floor(t/86400)), h:pad(Math.floor(t%86400/3600)), m:pad(Math.floor(t%3600/60)), s:pad(t%60)};
+    for (const k in v) if (v[k] !== last[k]) {
+      el[k].textContent = v[k];
+      el[k].classList.remove('tick'); void el[k].offsetWidth; el[k].classList.add('tick');
+    }
+    last = v;
+  };
+  render();
+  setInterval(render, 250);
+}
+</script>
+</body>
+</html>
